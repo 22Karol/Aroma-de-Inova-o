@@ -1,0 +1,365 @@
+/* Custom CSS Variables */
+:root {
+  --dark-brown: #4e342e;
+  --caramel: #a1887f;
+  --beige: #f5f5dc;
+  --gold: #d4af37;
+  --cream: #fff8dc;
+}
+
+/* Font Configuration */
+.font-serif {
+  font-family: "Playfair Display", serif;
+}
+
+.font-sans {
+  font-family: "Open Sans", sans-serif;
+}
+
+/* Header Background */
+header {
+  background-image: url("assets/header-bg.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+}
+
+header::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.3);
+  z-index: 1;
+}
+
+header .container {
+  position: relative;
+  z-index: 2;
+}
+
+header h1,
+header p,
+header span {
+  color: white !important;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+/* Footer Background */
+.footer-bg {
+  background-image: url("assets/footer-bg.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+}
+
+.footer-bg::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 1;
+}
+
+.footer-bg .container {
+  position: relative;
+  z-index: 2;
+}
+
+.footer-bg h3,
+.footer-bg p,
+.footer-bg a {
+  color: white !important;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.social-link {
+  @apply inline-flex items-center justify-center w-10 h-10 bg-white/20 rounded-full text-white hover:bg-white/30 transition-all duration-300 backdrop-blur-sm;
+}
+
+.social-link:hover {
+  transform: scale(1.1);
+}
+
+/* Custom Tailwind Colors */
+.text-dark-brown {
+  color: var(--dark-brown);
+}
+.text-caramel {
+  color: var(--caramel);
+}
+.text-beige {
+  color: var(--beige);
+}
+.text-gold {
+  color: var(--gold);
+}
+.bg-dark-brown {
+  background-color: var(--dark-brown);
+}
+.bg-caramel {
+  background-color: var(--caramel);
+}
+.bg-beige {
+  background-color: var(--beige);
+}
+.bg-gold {
+  background-color: var(--gold);
+}
+.bg-cream {
+  background-color: var(--cream);
+}
+.border-gold {
+  border-color: var(--gold);
+}
+.from-dark-brown {
+  --tw-gradient-from: var(--dark-brown);
+}
+.to-caramel {
+  --tw-gradient-to: var(--caramel);
+}
+.from-gold {
+  --tw-gradient-from: var(--gold);
+}
+.to-gold {
+  --tw-gradient-to: var(--gold);
+}
+
+/* Header Buttons */
+.header-btn {
+  @apply text-white font-black text-sm sm:text-lg px-4 sm:px-6 py-3 shadow-2xl hover:shadow-3xl transition-all duration-300 border-3 rounded-xl transform hover:scale-105 w-full sm:w-auto;
+}
+
+/* Modal Styles */
+.modal {
+  @apply fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50 p-4;
+  -webkit-overflow-scrolling: touch;
+}
+
+.modal.active {
+  @apply flex;
+}
+
+.modal-content {
+  @apply bg-white rounded-xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.modal-header {
+  @apply flex justify-between items-center p-6 border-b;
+}
+
+.modal-body {
+  @apply p-6;
+}
+
+.close-btn {
+  @apply text-gray-500 hover:text-gray-700 text-2xl;
+}
+
+/* Form Styles */
+.form-input {
+  @apply w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold focus:border-transparent;
+}
+
+.btn-primary {
+  @apply bg-gradient-to-r from-gold to-caramel text-dark-brown font-bold py-3 px-6 rounded-lg hover:shadow-lg transition-all duration-300;
+}
+
+.btn-secondary {
+  @apply bg-gray-200 text-gray-700 font-bold py-3 px-6 rounded-lg hover:bg-gray-300 transition-all duration-300;
+}
+
+/* Product Cards */
+.product-card {
+  @apply bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300 border border-gray-200;
+}
+
+.product-image {
+  @apply w-full h-48 object-cover;
+}
+
+.product-info {
+  @apply p-4;
+}
+
+.product-title {
+  @apply text-lg font-bold text-dark-brown mb-2;
+}
+
+.product-description {
+  @apply text-sm text-gray-600 mb-3;
+}
+
+.product-price {
+  @apply text-xl font-bold text-gold mb-3;
+}
+
+.add-btn {
+  @apply w-full py-2 px-4 rounded-lg font-bold text-white transition-all duration-300 hover:shadow-lg;
+}
+
+/* Delivery Options */
+.delivery-option {
+  @apply flex items-center space-x-2 p-3 border rounded-lg cursor-pointer hover:bg-gray-50;
+}
+
+.delivery-option input[type="radio"] {
+  @apply text-gold focus:ring-gold;
+}
+
+/* Payment Methods */
+.payment-method {
+  @apply w-full p-3 border rounded-lg text-left hover:bg-gray-50 transition-all duration-300;
+}
+
+.payment-method.selected {
+  @apply bg-gold text-dark-brown border-gold;
+}
+
+/* Meeting Types */
+.meeting-type {
+  @apply p-4 border rounded-lg text-center hover:bg-gray-50 transition-all duration-300 flex flex-col items-center;
+}
+
+.meeting-type.selected {
+  @apply bg-gold text-dark-brown border-gold;
+}
+
+/* Rating Stars */
+.star {
+  @apply text-2xl cursor-pointer text-gray-300 hover:text-gold transition-colors duration-200;
+}
+
+.star.active {
+  @apply text-gold;
+}
+
+/* Order Items */
+.order-item {
+  @apply flex items-center space-x-4 p-4 border rounded-lg;
+}
+
+.quantity-controls {
+  @apply flex items-center space-x-2;
+}
+
+.quantity-btn {
+  @apply w-8 h-8 rounded-full bg-caramel text-white flex items-center justify-center hover:bg-dark-brown transition-colors duration-200;
+}
+
+.remove-btn {
+  @apply text-red-500 hover:text-red-700 transition-colors duration-200;
+}
+
+/* Responsive Design */
+@media (max-width: 640px) {
+  .modal-content {
+    @apply mx-2;
+  }
+
+  .header-btn {
+    @apply text-sm px-3 py-2;
+  }
+
+  /* Enhanced mobile optimizations for better touch experience */
+  .product-card {
+    @apply mx-2;
+  }
+
+  .add-btn {
+    @apply py-3 text-base;
+    min-height: 44px; /* iOS recommended touch target */
+  }
+
+  .quantity-btn {
+    @apply w-10 h-10 text-lg;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .header-btn {
+    @apply py-4 text-base;
+    min-height: 48px;
+  }
+
+  .modal-header {
+    @apply p-4;
+  }
+
+  .modal-body {
+    @apply p-4;
+  }
+
+  .form-input {
+    @apply py-3 text-base;
+    min-height: 44px;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    @apply py-4 text-base;
+    min-height: 48px;
+  }
+
+  .payment-method {
+    @apply p-4 text-base;
+    min-height: 48px;
+  }
+
+  .meeting-type {
+    @apply p-6;
+    min-height: 80px;
+  }
+
+  .delivery-option {
+    @apply p-4;
+    min-height: 48px;
+  }
+}
+
+/* Additional mobile-specific improvements */
+@media (max-width: 480px) {
+  .container {
+    @apply px-3;
+  }
+
+  .modal-content {
+    @apply mx-1 max-h-[95vh];
+  }
+
+  .grid-cols-2 {
+    @apply grid-cols-1;
+  }
+
+  .header-btn {
+    @apply w-full mb-2;
+  }
+}
+
+/* Touch-friendly improvements for all screen sizes */
+.clickable {
+  cursor: pointer;
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0.1);
+}
+
+/* Prevent zoom on input focus for iOS */
+@media screen and (max-width: 767px) {
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="number"],
+  input[type="date"],
+  input[type="time"],
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+}

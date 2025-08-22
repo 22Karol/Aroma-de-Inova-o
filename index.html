@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aroma de Inovação - Cardápio Digital</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="min-h-screen bg-gradient-to-br from-beige via-cream to-white">
+    <!-- Header -->
+    <header class="backdrop-blur-sm border-b border-gold/30 sticky top-0 z-50 shadow-lg">
+        <div class="container mx-auto px-2 sm:px-4 py-4 sm:py-6">
+            <div class="text-center">
+                <h1 class="text-2xl sm:text-4xl md:text-5xl font-serif font-bold mb-2">Aroma de Inovação</h1>
+                <p class="text-sm sm:text-lg mb-4 font-sans px-2">
+                    Explore sabores, descubra novidades e viva a experiência completa
+                </p>
+
+                <div class="max-w-2xl mx-auto mb-4 sm:mb-6 px-2">
+                    <p class="text-xs sm:text-sm italic font-sans">
+                        "Aroma de Inovação nasceu com o propósito de reinventar a experiência do café. Com grãos selecionados,
+                        ambiente acolhedor e um toque criativo em cada receita, queremos que cada visita seja memorável."
+                    </p>
+                </div>
+
+                <div class="flex flex-col sm:flex-row flex-wrap justify-center gap-2 sm:gap-4 mt-4 sm:mt-6 px-2">
+                    <button id="bulk-order-btn" class="header-btn bg-gradient-to-r from-purple-600 via-purple-500 to-purple-700 hover:from-purple-700 hover:via-purple-600 hover:to-purple-800">
+                        <i class="fas fa-box mr-2"></i>
+                        <span>Encomendas</span>
+                    </button>
+
+                    <button id="reservation-btn" class="header-btn bg-gradient-to-r from-orange-500 via-red-500 to-pink-500 hover:from-orange-600 hover:via-red-600 hover:to-pink-600">
+                        <i class="fas fa-calendar mr-2"></i>
+                        <span>Agendar Mesa</span>
+                    </button>
+
+                    <button id="feedback-btn" class="header-btn bg-gradient-to-r from-teal-600 via-teal-500 to-cyan-500 hover:from-teal-700 hover:via-teal-600 hover:to-cyan-600">
+                        <i class="fas fa-comment mr-2"></i>
+                        <span>Deixe sua Opinião</span>
+                    </button>
+
+                    <button id="order-btn" class="header-btn bg-gradient-to-r from-gold via-gold/90 to-caramel hover:from-gold hover:via-gold hover:to-caramel/80 text-dark-brown">
+                        <i class="fas fa-shopping-cart mr-2"></i>
+                        <span>Pedido (<span id="order-count">0</span>)</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Menu Content -->
+    <main class="container mx-auto px-2 sm:px-4 py-4 sm:py-8">
+        <div id="menu-container" class="space-y-8 sm:space-y-12">
+            <!-- Menu categories will be populated by JavaScript -->
+        </div>
+    </main>
+
+    <!-- Order Modal -->
+    <div id="order-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="text-2xl font-serif font-bold text-dark-brown">Seu Pedido</h2>
+                <button id="close-order-modal" class="close-btn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div id="order-items" class="space-y-4 mb-6">
+                    <!-- Order items will be populated by JavaScript -->
+                </div>
+                <div class="border-t pt-4">
+                    <div class="flex justify-between text-lg font-bold">
+                        <span>Total:</span>
+                        <span id="order-total">R$ 0,00</span>
+                    </div>
+                </div>
+                <div class="mt-6 space-y-4">
+                    <button id="proceed-payment" class="w-full btn-primary">
+                        Finalizar Pedido
+                    </button>
+                    <button id="cancel-order" class="w-full btn-secondary">
+                        Cancelar Pedido
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div id="payment-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="text-2xl font-serif font-bold text-dark-brown">Finalizar Pedido</h2>
+                <button id="close-payment-modal" class="close-btn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <!-- Delivery Options -->
+                <div class="mb-6">
+                    <h3 class="text-lg font-bold mb-4">Opção de Entrega</h3>
+                    <div class="space-y-2">
+                        <label class="delivery-option">
+                            <input type="radio" name="delivery" value="pickup" checked>
+                            <span>Retirada no Balcão (Grátis)</span>
+                        </label>
+                        <label class="delivery-option">
+                            <input type="radio" name="delivery" value="delivery">
+                            <span>Entrega em Domicílio (R$ 10,00) - Pedido mínimo R$ 30,00</span>
+                        </label>
+                    </div>
+                    <div id="address-form" class="mt-4 space-y-2 hidden">
+                        <input type="text" id="street" placeholder="Rua" class="form-input">
+                        <input type="text" id="number" placeholder="Número" class="form-input">
+                        <input type="text" id="complement" placeholder="Complemento (opcional)" class="form-input">
+                    </div>
+                    <div id="minimum-order-warning" class="mt-2 text-red-600 text-sm hidden">
+                        Pedido mínimo de R$ 30,00 para entrega. Faltam R$ <span id="missing-amount">0,00</span>
+                    </div>
+                </div>
+
+                <!-- Payment Methods -->
+                <div class="mb-6">
+                    <h3 class="text-lg font-bold mb-4">Forma de Pagamento</h3>
+                    <div class="space-y-2">
+                        <button class="payment-method" data-method="pix">
+                            <i class="fas fa-qrcode mr-2"></i>
+                            PIX
+                        </button>
+                        <button class="payment-method" data-method="card">
+                            <i class="fas fa-credit-card mr-2"></i>
+                            Cartão (Débito/Crédito)
+                        </button>
+                        <button class="payment-method" data-method="cash">
+                            <i class="fas fa-store mr-2"></i>
+                            Dinheiro no Balcão
+                        </button>
+                    </div>
+                </div>
+
+                <div class="border-t pt-4">
+                    <div class="space-y-2">
+                        <div class="flex justify-between">
+                            <span>Subtotal:</span>
+                            <span id="payment-subtotal">R$ 0,00</span>
+                        </div>
+                        <div id="delivery-fee-row" class="flex justify-between hidden">
+                            <span>Taxa de Entrega:</span>
+                            <span>R$ 10,00</span>
+                        </div>
+                        <div class="flex justify-between text-lg font-bold">
+                            <span>Total:</span>
+                            <span id="payment-total">R$ 0,00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="confirm-order" class="w-full btn-primary mt-6" disabled>
+                    Confirmar Pedido
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reservation Modal -->
+    <div id="reservation-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="text-2xl font-serif font-bold text-dark-brown">Agendar Mesa</h2>
+                <button id="close-reservation-modal" class="close-btn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="space-y-4">
+                    <h3 class="text-lg font-bold">Tipo de Encontro</h3>
+                    <div class="grid grid-cols-2 gap-4">
+                        <button class="meeting-type" data-type="encontro-xicara">
+                            <i class="fas fa-coffee text-2xl mb-2"></i>
+                            <span>Encontro na Xícara</span>
+                        </button>
+                        <button class="meeting-type" data-type="romantico">
+                            <i class="fas fa-heart text-2xl mb-2"></i>
+                            <span>Romântico</span>
+                        </button>
+                        <button class="meeting-type" data-type="amigos">
+                            <i class="fas fa-users text-2xl mb-2"></i>
+                            <span>Com Amigos</span>
+                        </button>
+                        <button class="meeting-type" data-type="familia">
+                            <i class="fas fa-home text-2xl mb-2"></i>
+                            <span>Em Família</span>
+                        </button>
+                    </div>
+                    
+                    <div id="reservation-form" class="space-y-4 hidden">
+                        <input type="text" id="res-name" placeholder="Nome" class="form-input" required>
+                        <input type="tel" id="res-phone" placeholder="Telefone" class="form-input" required>
+                        <input type="date" id="res-date" class="form-input" required>
+                        <input type="time" id="res-time" class="form-input" required>
+                        <input type="number" id="res-guests" placeholder="Número de pessoas" min="1" max="20" class="form-input" required>
+                        <textarea id="res-requests" placeholder="Observações especiais (opcional)" class="form-input" rows="3"></textarea>
+                        
+                        <button id="confirm-reservation" class="w-full btn-primary">
+                            Confirmar Reserva
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bulk Order Modal -->
+    <div id="bulk-order-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="text-2xl font-serif font-bold text-dark-brown">Encomendas Especiais</h2>
+                <button id="close-bulk-order-modal" class="close-btn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="space-y-4">
+                    <select id="event-type" class="form-input" required>
+                        <option value="">Selecione o tipo de evento</option>
+                        <option value="aniversario">Aniversário</option>
+                        <option value="casamento">Casamento</option>
+                        <option value="corporativo">Evento Corporativo</option>
+                        <option value="formatura">Formatura</option>
+                        <option value="outro">Outro</option>
+                    </select>
+                    
+                    <input type="date" id="event-date" class="form-input" required>
+                    <input type="time" id="event-time" class="form-input" required>
+                    <input type="number" id="guest-count" placeholder="Número de convidados (mín. 20)" min="20" class="form-input" required>
+                    
+                    <input type="text" id="contact-name" placeholder="Nome do responsável" class="form-input" required>
+                    <input type="tel" id="contact-phone" placeholder="Telefone" class="form-input" required>
+                    <input type="email" id="contact-email" placeholder="E-mail" class="form-input" required>
+                    
+                    <textarea id="bulk-items" placeholder="Descreva os itens desejados (cafés, doces, salgados, etc.)" class="form-input" rows="4" required></textarea>
+                    <textarea id="bulk-requests" placeholder="Observações especiais (opcional)" class="form-input" rows="3"></textarea>
+                    
+                    <button id="confirm-bulk-order" class="w-full btn-primary">
+                        Enviar Solicitação
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Feedback Modal -->
+    <div id="feedback-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="text-2xl font-serif font-bold text-dark-brown">Deixe sua Opinião</h2>
+                <button id="close-feedback-modal" class="close-btn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="space-y-4">
+                    <input type="text" id="feedback-name" placeholder="Seu nome" class="form-input" required>
+                    <input type="email" id="feedback-email" placeholder="E-mail (opcional)" class="form-input">
+                    
+                    <div>
+                        <label class="block text-sm font-bold mb-2">Avaliação</label>
+                        <div id="rating-stars" class="flex space-x-1">
+                            <i class="fas fa-star star" data-rating="1"></i>
+                            <i class="fas fa-star star" data-rating="2"></i>
+                            <i class="fas fa-star star" data-rating="3"></i>
+                            <i class="fas fa-star star" data-rating="4"></i>
+                            <i class="fas fa-star star" data-rating="5"></i>
+                        </div>
+                    </div>
+                    
+                    <textarea id="feedback-comment" placeholder="Conte-nos sobre sua experiência..." class="form-input" rows="4" required></textarea>
+                    
+                    <button id="submit-feedback" class="w-full btn-primary">
+                        Enviar Avaliação
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Section -->
+    <footer class="footer-bg mt-12">
+        <div class="container mx-auto px-4 py-12">
+            <div class="text-center">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+                    <div>
+                        <h3 class="text-xl font-serif font-bold mb-4">Contato</h3>
+                        <p class="mb-2"><i class="fas fa-phone mr-2"></i>(11) 99999-9999</p>
+                        <p class="mb-2"><i class="fas fa-envelope mr-2"></i>contato@aromadeinovacao.com</p>
+                        <p><i class="fas fa-map-marker-alt mr-2"></i>Rua do Café, 123 - São Paulo, SP</p>
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-xl font-serif font-bold mb-4">Funcionamento</h3>
+                        <p class="mb-2">Segunda a Sexta: 7h às 22h</p>
+                        <p class="mb-2">Sábado: 8h às 23h</p>
+                        <p>Domingo: 8h às 20h</p>
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-xl font-serif font-bold mb-4">Redes Sociais</h3>
+                        <div class="flex justify-center space-x-4">
+                            <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="border-t border-white/30 pt-6">
+                    <p class="text-sm">&copy; 2024 Aroma de Inovação. Todos os direitos reservados.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
